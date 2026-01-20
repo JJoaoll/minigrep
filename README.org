@@ -1,0 +1,63 @@
+#+title: minigrep
+#+author: João Pereira
+
+* Rust Book Chapter 12
+Yeah.. 🦀🎶
+** Notes 
+I'm justing registering it because most of my repositories are just private these days. I'm just enjoying to have one of them, even if its so simple, being shared 🫶. 
+** Highlights 
+*** ugly lambda
+The (== "IGNORE_CASE") looks like a dream rn, ngl.
+
+#+begin_src rust
+let ignore_case = // 🤡 
+    args[3..].iter().any(|str| str == "IGNORE_CASE")
+    || env::var("IGNORE_CASE").is_ok();
+#+end_src
+
+*** testing 
+Its funny to realize thats just the first time im wrinting errors.
+
+#+begin_src rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+    
+    #[test]
+    fn case_sensitive() {
+        let query = "duct";
+        let contents = "\
+        Rust:
+safe, fast, productive.
+Pick three.
+Duct tape.";
+
+        assert_eq!(vec!["safe, fast, productive."], search(query, contents));
+    }
+    
+    #[test]
+    fn case_insensitive() {
+        let query = "rUsT";
+        let contents = "\
+        Rust:
+safe, fast, productive.
+Pick three.
+Trust me.";
+
+        assert_eq!(vec!["Rust:", "Trust me."], 
+                   search_case_insensitive(query, contents)
+        );
+    }
+}
+#+end_src
+
+*** cool `if let`
+cool 🧊 
+
+
+#+begin_src rust
+if let Err(e) = minigrep::run(config) {
+    eprintln!("Application error: {e}");
+    process::exit(1);
+}
+#+end_src
