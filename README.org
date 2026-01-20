@@ -1,8 +1,9 @@
-#+title: minigrep
 #+author: João Pereira
 
-* Rust Book Chapter 12
-Yeah.. 🦀🎶
+* minigrep
+Yeah.. That was just the Rust Book Chapter 12
+** .. 
+🦀🎶
 ** Notes 
 I'm justing registering it because most of my repositories are just private these days. I'm just enjoying to have one of them, even if its so simple, being shared 🫶. 
 ** Highlights 
